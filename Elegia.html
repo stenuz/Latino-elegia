@@ -1,0 +1,1375 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>L'Elegia Latina d'Età Augustea — Tibullo, Properzio e Ovidio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-ivory: #f8f5ef;
+      --bg-card: #fffdf9;
+      --bg-parchment: #f2ece1;
+      --ink-primary: #1f242b;
+      --ink-secondary: #4a525d;
+      --accent-granata: #7c2635;
+      --accent-granata-soft: #f6e8eb;
+      --accent-slate: #2b455e;
+      --accent-slate-soft: #e7eef4;
+      --accent-olive: #3d5a3e;
+      --accent-olive-soft: #e8f1e8;
+      --border-hairline: #dfd6c7;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-ivory);
+      color: var(--ink-primary);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    .font-editorial {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    .latin-verse {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 1.24rem;
+      line-height: 1.75;
+      color: #1c2229;
+    }
+
+    .card-editorial {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: 1rem;
+      box-shadow: 0 6px 24px -10px rgba(31, 36, 43, 0.08);
+    }
+
+    .parchment-box {
+      background-color: var(--bg-parchment);
+      border-left: 4px solid var(--accent-granata);
+      border-radius: 0.75rem;
+    }
+
+    .option-btn {
+      transition: transform 0.14s ease, border-color 0.14s ease, background-color 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+      border-color: var(--accent-slate);
+      background-color: #f4f7fa;
+    }
+
+    .option-correct {
+      border-color: #2f6f44 !important;
+      background-color: #eaf6ee !important;
+      color: #173d24 !important;
+    }
+
+    .option-wrong {
+      border-color: #9e2a2b !important;
+      background-color: #fdecec !important;
+      color: #5c1415 !important;
+    }
+
+    .option-dimmed {
+      opacity: 0.62;
+    }
+
+    .pill-badge {
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    /* Barra di scorrimento discreta per tabelle su schermi stretti */
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border-radius: 0.85rem;
+      border: 1px solid var(--border-hairline);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Barra superiore di navigazione e stato -->
+  <header class="sticky top-0 z-30 bg-[#fffdf9]/95 backdrop-blur border-b border-[#dfd6c7]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <button type="button" onclick="navigateTo('intro')" class="flex items-center gap-3 text-left rounded-xl p-1.5 focus:outline-none focus:ring-2 focus:ring-[#7c2635]">
+        <span class="w-9 h-9 rounded-xl bg-[#7c2635] text-[#fffdf9] font-editorial font-bold text-xl flex items-center justify-center shrink-0">
+          E
+        </span>
+        <div>
+          <p class="font-editorial font-bold text-lg sm:text-xl leading-tight text-[#1f242b]">
+            Elegia Latina · Età Augustea
+          </p>
+          <p class="text-xs text-[#4a525d] hidden sm:block">
+            Triennio Liceale · Servitium amoris, nequitia, lessico e stile
+          </p>
+        </div>
+      </button>
+
+      <!-- Navigazione rapida viste -->
+      <nav aria-label="Sezioni del percorso" class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+        <button type="button" data-nav="intro" onclick="navigateTo('intro')" class="nav-pill px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium border border-[#dfd6c7] bg-white text-[#1f242b] hover:border-[#2b455e]">
+          Soglia
+        </button>
+        <button type="button" data-nav="tibullo" onclick="openAuthor('tibullo')" class="nav-pill px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium border border-[#dfd6c7] bg-white text-[#1f242b] hover:border-[#2b455e]">
+          Tibullo
+        </button>
+        <button type="button" data-nav="properzio" onclick="openAuthor('properzio')" class="nav-pill px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium border border-[#dfd6c7] bg-white text-[#1f242b] hover:border-[#2b455e]">
+          Properzio
+        </button>
+        <button type="button" data-nav="ovidio" onclick="openAuthor('ovidio')" class="nav-pill px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium border border-[#dfd6c7] bg-white text-[#1f242b] hover:border-[#2b455e]">
+          Ovidio
+        </button>
+        <button type="button" data-nav="sfida" onclick="navigateTo('sfida')" class="nav-pill px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium border border-[#7c2635]/30 bg-[#f6e8eb] text-[#7c2635] hover:bg-[#7c2635] hover:text-white">
+          Sfida Finale
+        </button>
+        <button type="button" data-nav="bilancio" onclick="navigateTo('bilancio')" class="nav-pill px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium border border-[#2b455e]/30 bg-[#e7eef4] text-[#2b455e] hover:bg-[#2b455e] hover:text-white">
+          Tavola &amp; Bilancio
+        </button>
+      </nav>
+
+      <!-- Contatore punteggio globale -->
+      <div class="flex items-center gap-2 bg-[#f2ece1] border border-[#dfd6c7] rounded-xl px-3 py-1.5 text-xs sm:text-sm">
+        <span class="text-[#4a525d]">Punti:</span>
+        <strong id="header-score" class="text-[#7c2635] font-bold">0 / 12</strong>
+        <span class="text-[#dfd6c7]">|</span>
+        <span id="header-answered" class="text-[#2b455e] font-medium">0/12 risposte</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Contenitore principale -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-10">
+
+    <!-- ===================================================================== -->
+    <!-- 1. SEZIONE INTRODUTTIVA: LA SOGLIA DELL'ELEGIA AUGUSTEA               -->
+    <!-- ===================================================================== -->
+    <section id="view-intro" class="app-view space-y-8">
+      <div class="card-editorial p-6 sm:p-10">
+        <div class="flex flex-wrap items-center gap-2 mb-4">
+          <span class="pill-badge px-3 py-1 bg-[#f6e8eb] text-[#7c2635]">Età Augustea</span>
+          <span class="pill-badge px-3 py-1 bg-[#e7eef4] text-[#2b455e]">Distico Elegiaco</span>
+          <span class="pill-badge px-3 py-1 bg-[#e8f1e8] text-[#3d5a3e]">Laboratorio Triennio</span>
+        </div>
+
+        <h1 class="font-editorial text-3xl sm:text-5xl font-bold text-[#1f242b] leading-tight mb-4">
+          La soglia dell’elegia augustea: vivere l’amore oltre il <span class="italic text-[#7c2635]">mos maiorum</span>
+        </h1>
+
+        <p class="text-base sm:text-lg text-[#4a525d] max-w-4xl mb-6">
+          Nella Roma augustea, mentre il principe promuove un ritorno alla disciplina civica, alla famiglia tradizionale e alla grandezza militare, <strong>Tibullo</strong>, <strong>Properzio</strong> e <strong>Ovidio</strong> collocano l’amore al centro assoluto della propria esistenza. Non è un passatempo marginale, ma una scelta di vita che mette in discussione le gerarchie tradizionali del cittadino romano.
+        </p>
+
+        <!-- Concetti chiave in griglia -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5 mb-8">
+          <div class="p-4 sm:p-5 rounded-xl bg-[#f8f5ef] border border-[#dfd6c7]">
+            <p class="text-xs uppercase tracking-wider font-semibold text-[#7c2635] mb-1">Categoria esistenziale</p>
+            <h2 class="font-editorial text-2xl font-bold text-[#1f242b] mb-2">Servitium amoris</h2>
+            <p class="text-sm text-[#4a525d]">
+              La «schiavitù d’amore»: l’amante accetta la dipendenza dall’amata (o il dominio tirannico di <em>Amor</em>), rovesciando l’ideale virile di autonomia, comando e <em>constantia</em> civica.
+            </p>
+          </div>
+
+          <div class="p-4 sm:p-5 rounded-xl bg-[#f8f5ef] border border-[#dfd6c7]">
+            <p class="text-xs uppercase tracking-wider font-semibold text-[#2b455e] mb-1">Rifiuto dei valori tradizionali</p>
+            <h2 class="font-editorial text-2xl font-bold text-[#1f242b] mb-2">Nequitia e <span class="italic">mos maiorum</span></h2>
+            <p class="text-sm text-[#4a525d]">
+              La <em>nequitia</em> (sregolatezza, «inutilità» agli occhi del potere) segna il rifiuto di <em>bellum</em>, carriera politica e accumulo di ricchezze in favore di una dedizione esclusiva all’<em>eros</em> e al canto.
+            </p>
+          </div>
+
+          <div class="p-4 sm:p-5 rounded-xl bg-[#f8f5ef] border border-[#dfd6c7]">
+            <p class="text-xs uppercase tracking-wider font-semibold text-[#3d5a3e] mb-1">Forma e temperamento</p>
+            <h2 class="font-editorial text-2xl font-bold text-[#1f242b] mb-2">Tre voci, tre sguardi</h2>
+            <p class="text-sm text-[#4a525d]">
+              Dietro il metro comune del distico elegiaco pulsano tre anime diverse: malinconia campestre e pace domestica in Tibullo, ossessione tragica e mito in Properzio, ironia e gioco retorico in Ovidio.
+            </p>
+          </div>
+        </div>
+
+        <!-- Selettore di percorso -->
+        <div class="p-5 sm:p-6 rounded-2xl bg-[#f2ece1] border border-[#dfd6c7]">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
+            <div>
+              <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#1f242b]">
+                Scegli il tuo percorso di studio e immedesimazione
+              </h2>
+              <p class="text-sm text-[#4a525d]">
+                Ogni autore è articolato in <strong>3 tappe</strong> (Carattere e <em>servitium amoris</em> · Storia d’amore · Lessico, figure retoriche e testo) con quesiti a risposta chiusa e feedback ragionato.
+              </p>
+            </div>
+            <button type="button" onclick="startGuidedSequence()" class="px-5 py-3 rounded-xl bg-[#7c2635] text-white font-semibold text-sm hover:bg-[#621d29] transition shrink-0">
+              Inizia il percorso guidato (Tibullo → Ovidio)
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-5">
+            <!-- Card Tibullo -->
+            <div class="bg-[#fffdf9] rounded-xl p-5 border border-[#dfd6c7] flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <span class="pill-badge px-2.5 py-0.5 bg-[#e8f1e8] text-[#3d5a3e]">I · Rus &amp; Pax</span>
+                  <span id="intro-prog-tibullo" class="text-xs font-semibold text-[#4a525d]">0/3 tappe</span>
+                </div>
+                <h3 class="font-editorial text-2xl font-bold text-[#1f242b]">Albio Tibullo</h3>
+                <p class="text-xs font-medium text-[#7c2635] mb-2">Delia e Nemesi · Malinconia e intimità domestica</p>
+                <p class="text-sm text-[#4a525d] mb-4">
+                  Dalla <em>paupertas</em> e <em>vita iners</em> presso il <em>focus</em> alle delusioni per l’infedeltà di Delia e la durezza di Nemesi.
+                </p>
+              </div>
+              <button type="button" onclick="openAuthor('tibullo')" class="w-full py-2.5 px-4 rounded-xl border border-[#2b455e] text-[#2b455e] font-semibold text-sm hover:bg-[#2b455e] hover:text-white transition">
+                Entra nel mondo di Tibullo
+              </button>
+            </div>
+
+            <!-- Card Properzio -->
+            <div class="bg-[#fffdf9] rounded-xl p-5 border border-[#dfd6c7] flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <span class="pill-badge px-2.5 py-0.5 bg-[#f6e8eb] text-[#7c2635]">II · Furor &amp; Mythos</span>
+                  <span id="intro-prog-properzio" class="text-xs font-semibold text-[#4a525d]">0/3 tappe</span>
+                </div>
+                <h3 class="font-editorial text-2xl font-bold text-[#1f242b]">Sesto Properzio</h3>
+                <p class="text-xs font-medium text-[#7c2635] mb-2">Cinzia · Passione assoluta, orgoglio e mito</p>
+                <p class="text-sm text-[#4a525d] mb-4">
+                  La resa agli <em>ocelli</em> di Cinzia, il dominio di <em>Amor</em> sul <em>fastus</em>, la gelosia estrema e la trasfigurazione mitica.
+                </p>
+              </div>
+              <button type="button" onclick="openAuthor('properzio')" class="w-full py-2.5 px-4 rounded-xl border border-[#2b455e] text-[#2b455e] font-semibold text-sm hover:bg-[#2b455e] hover:text-white transition">
+                Entra nel mondo di Properzio
+              </button>
+            </div>
+
+            <!-- Card Ovidio -->
+            <div class="bg-[#fffdf9] rounded-xl p-5 border border-[#dfd6c7] flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <span class="pill-badge px-2.5 py-0.5 bg-[#e7eef4] text-[#2b455e]">III · Ludus &amp; Argutia</span>
+                  <span id="intro-prog-ovidio" class="text-xs font-semibold text-[#4a525d]">0/3 tappe</span>
+                </div>
+                <h3 class="font-editorial text-2xl font-bold text-[#1f242b]">Publio Ovidio Nasone</h3>
+                <p class="text-xs font-medium text-[#7c2635] mb-2">Corinna · Lucidità, ironia e gioco retorico</p>
+                <p class="text-sm text-[#4a525d] mb-4">
+                  Una Roma già pacificata, la figura sfuggente di Corinna e il gusto per l’autocorrezione, l’<em>argutia</em> e la parodia dei <em>topoi</em>.
+                </p>
+              </div>
+              <button type="button" onclick="openAuthor('ovidio')" class="w-full py-2.5 px-4 rounded-xl border border-[#2b455e] text-[#2b455e] font-semibold text-sm hover:bg-[#2b455e] hover:text-white transition">
+                Entra nel mondo di Ovidio
+              </button>
+            </div>
+          </div>
+
+          <div class="mt-4 pt-4 border-t border-[#dfd6c7] flex flex-wrap items-center justify-between gap-3">
+            <p class="text-xs sm:text-sm text-[#4a525d]">
+              Vuoi mettere alla prova subito la capacità di distinguere i tre poeti su lessico, <em>servitium amoris</em> e stile?
+            </p>
+            <button type="button" onclick="navigateTo('sfida')" class="px-4 py-2 rounded-xl bg-[#2b455e] text-white font-semibold text-xs sm:text-sm hover:bg-[#1e3144] transition">
+              Vai alla Sfida Comparativa Finale
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 2. PERCORSO D'AUTORE (TIBULLO / PROPERZIO / OVIDIO)                   -->
+    <!-- ===================================================================== -->
+    <section id="view-author" class="app-view hidden space-y-6">
+      <!-- Intestazione autore -->
+      <div class="card-editorial p-6 sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <button type="button" onclick="navigateTo('intro')" class="text-xs sm:text-sm font-medium text-[#2b455e] hover:underline">
+            ← Torna alla soglia dell’elegia
+          </button>
+          <span id="author-badge" class="pill-badge px-3 py-1 bg-[#f6e8eb] text-[#7c2635]">Autore</span>
+        </div>
+
+        <h1 id="author-title" class="font-editorial text-3xl sm:text-5xl font-bold text-[#1f242b] mb-2"></h1>
+        <p id="author-subtitle" class="text-sm sm:text-base font-medium text-[#7c2635] mb-5"></p>
+
+        <!-- Selettore delle 3 tappe -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="stage-tabs">
+          <button type="button" data-stage="1" onclick="selectStage(1)" class="stage-tab p-3.5 rounded-xl border text-left transition">
+            <span class="block text-xs font-bold uppercase tracking-wider opacity-75">Tappa 1</span>
+            <span class="block font-semibold text-sm mt-0.5">Carattere &amp; <span class="italic">Servitium amoris</span></span>
+          </button>
+          <button type="button" data-stage="2" onclick="selectStage(2)" class="stage-tab p-3.5 rounded-xl border text-left transition">
+            <span class="block text-xs font-bold uppercase tracking-wider opacity-75">Tappa 2</span>
+            <span class="block font-semibold text-sm mt-0.5">Storia d’amore &amp; Amata</span>
+          </button>
+          <button type="button" data-stage="3" onclick="selectStage(3)" class="stage-tab p-3.5 rounded-xl border text-left transition">
+            <span class="block text-xs font-bold uppercase tracking-wider opacity-75">Tappa 3</span>
+            <span class="block font-semibold text-sm mt-0.5">Lessico, Retorica &amp; Testo</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Contenuto della tappa selezionata -->
+      <div id="stage-content" class="space-y-6"></div>
+
+      <!-- Navigazione tra tappe e autori -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+        <button type="button" id="btn-prev-stage" onclick="stepStage(-1)" class="px-4 py-2.5 rounded-xl border border-[#dfd6c7] bg-white text-[#1f242b] font-semibold text-sm hover:border-[#2b455e]">
+          ← Tappa precedente
+        </button>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" id="btn-next-stage" onclick="stepStage(1)" class="px-5 py-2.5 rounded-xl bg-[#2b455e] text-white font-semibold text-sm hover:bg-[#1e3144]">
+            Tappa successiva →
+          </button>
+          <button type="button" id="btn-next-author" onclick="goNextInSequence()" class="hidden px-5 py-2.5 rounded-xl bg-[#7c2635] text-white font-semibold text-sm hover:bg-[#621d29]">
+            Passa all’autore successivo →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 3. SFIDA COMPARATIVA FINALE                                           -->
+    <!-- ===================================================================== -->
+    <section id="view-sfida" class="app-view hidden space-y-6">
+      <div class="card-editorial p-6 sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+          <span class="pill-badge px-3 py-1 bg-[#f6e8eb] text-[#7c2635]">Sintesi Operativa · Tre Poeti a Confronto</span>
+          <button type="button" onclick="navigateTo('intro')" class="text-xs sm:text-sm font-medium text-[#2b455e] hover:underline">
+            ← Torna all’introduzione
+          </button>
+        </div>
+        <h1 class="font-editorial text-3xl sm:text-4xl font-bold text-[#1f242b] mb-2">
+          Sfida comparativa finale: riconoscere l’anima e la lingua dell’elegia
+        </h1>
+        <p class="text-sm sm:text-base text-[#4a525d]">
+          Mettiti alla prova su quesiti trasversali che mettono a confronto <strong>Tibullo</strong>, <strong>Properzio</strong> e <strong>Ovidio</strong> su <em>servitium amoris</em>, <em>nequitia</em>, atteggiamento verso l’amata, lessico latino e figure retoriche.
+        </p>
+      </div>
+
+      <div id="sfida-questions-container" class="space-y-5"></div>
+
+      <div class="card-editorial p-6 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <p class="text-sm font-semibold text-[#1f242b]">Hai completato il percorso e la sfida comparativa?</p>
+          <p class="text-xs text-[#4a525d]">Consulta la tavola sinottica completa, il bilancio del punteggio e il ripasso degli eventuali errori.</p>
+        </div>
+        <button type="button" onclick="navigateTo('bilancio')" class="px-5 py-3 rounded-xl bg-[#7c2635] text-white font-semibold text-sm hover:bg-[#621d29]">
+          Apri Tavola Comparativa e Bilancio →
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 4. SINTESI FINALE: TAVOLA COMPARATIVA E BILANCIO DEL PERCORSO        -->
+    <!-- ===================================================================== -->
+    <section id="view-bilancio" class="app-view hidden space-y-8">
+      <div class="card-editorial p-6 sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+          <span class="pill-badge px-3 py-1 bg-[#e7eef4] text-[#2b455e]">Bilancio Didattico &amp; Scheda Sinottica</span>
+          <button type="button" onclick="navigateTo('intro')" class="text-xs sm:text-sm font-medium text-[#2b455e] hover:underline">
+            ← Torna alla soglia
+          </button>
+        </div>
+
+        <h1 class="font-editorial text-3xl sm:text-4xl font-bold text-[#1f242b] mb-3">
+          Tavola comparativa e bilancio del percorso
+        </h1>
+
+        <!-- Pannello punteggio -->
+        <div id="bilancio-summary-box" class="p-5 rounded-2xl bg-[#f2ece1] border border-[#dfd6c7] flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <p class="text-xs uppercase tracking-wider font-bold text-[#7c2635]">Valutazione del tuo percorso</p>
+            <h2 id="bilancio-score-title" class="font-editorial text-2xl sm:text-3xl font-bold text-[#1f242b] mt-0.5">
+              Punteggio attuale: 0 / 12
+            </h2>
+            <p id="bilancio-score-desc" class="text-sm text-[#4a525d] mt-1">
+              Completa le tappe dei tre autori e la sfida comparativa per ottenere un quadro completo del tuo apprendimento.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2.5 shrink-0">
+            <button type="button" onclick="reviewWrongQuestions()" id="btn-review-wrong" class="px-4 py-2.5 rounded-xl bg-[#2b455e] text-white font-semibold text-xs sm:text-sm hover:bg-[#1e3144] disabled:opacity-40 disabled:pointer-events-none">
+              Ripassa / Rifai quesiti errati (<span id="wrong-count-label">0</span>)
+            </button>
+            <button type="button" onclick="resetAllProgress()" class="px-4 py-2.5 rounded-xl border border-[#7c2635] text-[#7c2635] font-semibold text-xs sm:text-sm hover:bg-[#7c2635] hover:text-white transition">
+              Azzera e ricomincia
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Area ripasso domande errate (se attivata) -->
+      <div id="wrong-review-panel" class="hidden card-editorial p-6 sm:p-8 space-y-5 border-2 border-[#2b455e]">
+        <div class="flex items-center justify-between gap-3">
+          <div>
+            <span class="pill-badge px-3 py-1 bg-[#e7eef4] text-[#2b455e]">Modalità Consolidamento</span>
+            <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#1f242b] mt-1">
+              Quesiti da consolidare
+            </h2>
+          </div>
+          <button type="button" onclick="closeWrongReview()" class="text-xs font-semibold text-[#4a525d] hover:text-[#1f242b] px-3 py-1.5 rounded-lg border border-[#dfd6c7]">
+            Chiudi ripasso
+          </button>
+        </div>
+        <div id="wrong-review-list" class="space-y-4"></div>
+      </div>
+
+      <!-- Tavola comparativa completa -->
+      <div class="card-editorial p-6 sm:p-8 space-y-5">
+        <div>
+          <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#1f242b]">
+            Quadro sinottico: Tibullo, Properzio e Ovidio
+          </h2>
+          <p class="text-sm text-[#4a525d]">
+            Sintesi comparativa di figure femminili, temperamento, dinamica del <em>servitium amoris</em>, lessico latino e scelte retoriche.
+          </p>
+        </div>
+
+        <div class="table-wrap">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="bg-[#f2ece1] text-[#1f242b] border-b border-[#dfd6c7]">
+                <th class="p-3.5 font-semibold">Aspetto</th>
+                <th class="p-3.5 font-semibold text-[#3d5a3e]">Tibullo</th>
+                <th class="p-3.5 font-semibold text-[#7c2635]">Properzio</th>
+                <th class="p-3.5 font-semibold text-[#2b455e]">Ovidio</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#dfd6c7] bg-[#fffdf9]">
+              <tr>
+                <td class="p-3.5 font-semibold text-[#1f242b]">Donne principali</td>
+                <td class="p-3.5 text-[#4a525d]"><strong>Delia</strong> (Plania, infedele e legata a interessi) e poi <strong>Nemesi</strong> (dura, venale e inaccessibile).</td>
+                <td class="p-3.5 text-[#4a525d]"><strong>Cinzia</strong> (probabilmente Ostia): colta, elegante, volubile, al centro di passione, gelosia e crisi.</td>
+                <td class="p-3.5 text-[#4a525d]"><strong>Corinna</strong> (<em>Amores</em>): figura mobile e sfuggente, spesso sintesi letteraria di esperienze mondane.</td>
+              </tr>
+              <tr>
+                <td class="p-3.5 font-semibold text-[#1f242b]">Carattere umano</td>
+                <td class="p-3.5 text-[#4a525d]">Schivo, dolce, pudico, malinconico e fragile; desidera quiete domestica e rifugio dalla guerra.</td>
+                <td class="p-3.5 text-[#4a525d]">Passionale, orgoglioso, geloso, impulsivo e vulnerabile; vive i sentimenti senza mezze misure.</td>
+                <td class="p-3.5 text-[#4a525d]">Spiritoso, socievole, curioso, teatrale e lucido; osserva il desiderio con ironia e distacco critico.</td>
+              </tr>
+              <tr>
+                <td class="p-3.5 font-semibold text-[#1f242b]">Dinamica del <em>servitium amoris</em></td>
+                <td class="p-3.5 text-[#4a525d]">Sottomissione malinconica e ricerca di un nido rurale; delusione e stanchezza di fronte all’avidità e al distacco.</td>
+                <td class="p-3.5 text-[#4a525d]">Dipendenza assoluta e conflittuale: dall’adorazione alla lite, alla gelosia e alla resa davanti al potere d’Amore.</td>
+                <td class="p-3.5 text-[#4a525d]"><em>Servitium</em> spesso teatralizzato e sdrammatizzato: gioco di ruoli, sotterfugi, scenate e pronta arguzia.</td>
+              </tr>
+              <tr>
+                <td class="p-3.5 font-semibold text-[#1f242b]">Lessico-chiave latino</td>
+                <td class="p-3.5 text-[#4a525d]"><em>Paupertas</em>, <em>vita iners</em>, <em>focus</em>, <em>rus</em>, <em>pax</em> (in antitesi a <em>divitias</em>, <em>auro</em>, <em>Martia classica</em>).</td>
+                <td class="p-3.5 text-[#4a525d]"><em>Cynthia prima</em>, <em>ocellis</em>, <em>fastus</em>, <em>constantia</em>, <em>Amor</em>, <em>nullo... consilio</em>.</td>
+                <td class="p-3.5 text-[#4a525d]"><em>Ignis</em>, <em>ardores</em> / <em>ardor</em>, <em>verbo peccavimus uno!</em>, <em>ludus</em> / <em>argutia</em>.</td>
+              </tr>
+              <tr>
+                <td class="p-3.5 font-semibold text-[#1f242b]">Stile e figure retoriche</td>
+                <td class="p-3.5 text-[#4a525d]">Lingua limpida, piana e musicale ma sorvegliata; antitesi tra mondo militare/ricchezza e intimità domestica.</td>
+                <td class="p-3.5 text-[#4a525d]">Sintassi tesa e drammatica; diminutivo affettivo/insidioso (<em>ocellis</em>), immagini di dominio fisico, uso profondo del mito.</td>
+                <td class="p-3.5 text-[#4a525d]">Scorrevolezza, brillantezza retorica, autocorrezione, parodia dei <em>topoi</em> e giochi di parole/poliptoti concettosi.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Piè di pagina -->
+  <footer class="border-t border-[#dfd6c7] bg-[#fffdf9] py-5 px-4 text-center text-xs text-[#4a525d]">
+    Percorso interattivo sull’elegia latina d’età augustea · Tibullo, Properzio e Ovidio · Materiale didattico per il triennio liceale.
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- LOGICA APPLICATIVA E BANCA DATI DIDATTICA                             -->
+  <!-- ===================================================================== -->
+  <script>
+    /**
+     * Dati completi del percorso sui tre poeti elegiaci (Tibullo, Properzio, Ovidio)
+     * e sulla sfida comparativa finale. Ogni domanda ha risposta chiusa a 4 opzioni
+     * e un feedback ragionato collegato a carattere, servitium amoris, lessico o stile.
+     */
+    const AUTHORS_DATA = {
+      tibullo: {
+        id: 'tibullo',
+        name: 'Albio Tibullo',
+        badge: 'I · Rus, Pax & Paupertas',
+        subtitle: 'Delia e Nemesi · Sensibilità schiva, sogno rurale e fedeltà ferita',
+        stages: {
+          1: {
+            title: 'Tappa 1 · Carattere umano e servitium amoris',
+            intro: 'Tibullo vive il servitium amoris con pudore e malinconia: non cerca gesta epiche o trionfi civili, ma una pace raccolta al riparo dalla guerra e dall’avidità.',
+            points: [
+              {
+                label: 'Temperamento',
+                text: 'Sensibile, dolce, pudico, spesso malinconico e fragile; refrattario all’esibizionismo e alla competizione sociale, avverte anche una sottile attrazione per la quiete della morte accanto all’amata.'
+              },
+              {
+                label: 'Nequitia e rifiuto del mos maiorum',
+                text: 'La nequitia in Tibullo non è provocazione rumorosa, ma scelta di vita appartata: rifiuta le campagne militari e la corsa al denaro per custodire affetti intimi e riti domestici.'
+              }
+            ],
+            question: {
+              id: 'tib-q1',
+              tag: 'Immedesimazione · Carattere & Nequitia',
+              prompt: 'Se Tibullo si trovasse davanti alla prospettiva di una spedizione militare redditizia o di una carriera pubblica ambiziosa, quale reazione rispecchia più fedelmente il suo carattere e la sua nequitia?',
+              options: [
+                {
+                  id: 'a',
+                  text: 'Accetta con entusiasmo, considerando la gloria militare l’unico modo per conquistare il prestigio sociale e impressionare l’amata.'
+                },
+                {
+                  id: 'b',
+                  text: 'Declina con malinconica misura, preferendo una vita appartata e modesta legata ai campi, alla pace e al calore domestico.'
+                },
+                {
+                  id: 'c',
+                  text: 'Trasforma l’occasione in una commedia mondana piena di battute ironiche e sotterfugi nei salotti di Roma.'
+                },
+                {
+                  id: 'd',
+                  text: 'Sfida apertamente l’autorità con invettive mitologiche furiose per rivendicare la propria superiorità intellettuale.'
+                }
+              ],
+              correctId: 'b',
+              explanation: 'Corretto. Il tratto distintivo di Tibullo è la ricerca di pace (pax), misura e intimità domestica contro il logorio della guerra e l’ansia di ricchezza: la sua nequitia è scelta di quiete e raccoglimento, non esibizione teatrale (Ovidio) né scontro titanico (Properzio).'
+            }
+          },
+          2: {
+            title: 'Tappa 2 · La storia d’amore: Delia e Nemesi',
+            intro: 'Nel canzoniere tibulliano l’amore attraversa due volti femminili diversi: la promessa idillica con Delia e la durezza inaccessibile di Nemesi.',
+            points: [
+              {
+                label: 'Delia (Libro I)',
+                text: 'Pseudonimo metrico di Plania: amata ma infedele, legata ad altri vincoli o attratta dal denaro. Tibullo sogna per lei una vita agreste semplice: lei che fila la lana presso il fuoco, lui che cura i campi e i Lari.'
+              },
+              {
+                label: 'Nemesi (Libro II)',
+                text: 'Il nome stesso ("vendetta" o "castigo") annuncia una donna avida, dura e sfuggente, che fa soffrire il poeta senza ricambiare tenerezze, trasformando l’amore in ferita e dipendenza dolorosa.'
+              }
+            ],
+            question: {
+              id: 'tib-q2',
+              tag: 'Storia d’amore · Delia e Nemesi',
+              prompt: 'Quale passaggio segna l’evoluzione della vicenda amorosa di Tibullo tra il primo e il secondo libro delle Elegie?',
+              options: [
+                {
+                  id: 'a',
+                  text: 'Dal corteggiamento di Corinna in ambienti mondani alla fuga definitiva in esilio sul Mar Nero.'
+                },
+                {
+                  id: 'b',
+                  text: 'Dall’immagine di una pacifica vita campestre sperata con Delia a una relazione più aspra e dolorosa con Nemesi, figura avida e inaccessibile.'
+                },
+                {
+                  id: 'c',
+                  text: 'Dalla gelosia furiosa per Cinzia alla riconciliazione serena in una villa sul mare.'
+                },
+                {
+                  id: 'd',
+                  text: 'Dall’indifferenza totale verso l’amore all’adesione entusiastica alla poesia epico-celebrativa.'
+                }
+              ],
+              correctId: 'b',
+              explanation: 'Corretto. Con Delia prevale il sogno di una quieta convivenza rurale incrinata dall’infedeltà e dall’interesse; con Nemesi l’amore si fa più duro e disilluso, segnato da venalità e sofferenza.'
+            }
+          },
+          3: {
+            title: 'Tappa 3 · Lessico, figure retoriche e testo d’autore',
+            intro: 'Leggiamo l’esordio programmatico delle Elegie (I, 1, vv. 1–6), in cui il contrasto tra mondi di valori si costruisce attraverso nette opposizioni lessicali.',
+            textBlock: {
+              citation: 'Tibullo, Elegie, I, 1, vv. 1–6',
+              latin: 'Divitias alius fulvo sibi congerat auro /\net teneat culti iugera magna soli,\nquem labor adsiduus vicino terreat hoste,\nMartia cui somnos classica pulsa fugent:\nme mea paupertas vita traducat inerti,\ndum meus adsiduo luceat igne focus.',
+              translation: '«Altri accumuli per sé ricchezze d’oro fulvo e possieda vasti iugeri di terra coltivata, lui che il travaglio continuo atterrisca per il nemico vicino, a cui le trombe marziali squillanti scaccino il sonno: me la mia povertà conduca attraverso una vita appartata, purché il mio focolare arda di fuoco continuo».',
+              analysis: 'L’antitesi strutturale oppone l’alius (spinto da divitias, auro, labor adsiduus e Martia classica, con notti turbate) all’io poetico, che rivendica la paupertas (non miseria, ma modesta autosufficienza) e una vita iners (parola-chiave della nequitia elegiaca, rifiuto dell’attivismo bellico/civico) presso il focus domestico. Si noti anche il gioco tra labor adsiduus (travaglio/ansia bellica) e adsiduo... igne (fuoco costante e rassicurante del focolare).'
+            },
+            question: {
+              id: 'tib-q3',
+              tag: 'Lessico latino e retorica · Elegie, I, 1',
+              prompt: 'Nel passo di Tibullo (I, 1, vv. 1–6), quale valore assume l’antitesi tra "divitias / auro / Martia classica" e "mea paupertas / vita inerti / focus"?',
+              options: [
+                {
+                  id: 'a',
+                  text: 'Contrappone l’ansia, il pericolo e l’affanno della ricchezza e della guerra a una scelta di misura, pace e intimità domestica.'
+                },
+                {
+                  id: 'b',
+                  text: 'Dimostra che Tibullo considera la paupertas una colpa morale da riscattare attraverso il bottino di guerra.'
+                },
+                {
+                  id: 'c',
+                  text: 'È un mero esercizio di stile privo di ricadute sul senso della vita elegiaca e sulla nequitia.'
+                },
+                {
+                  id: 'd',
+                  text: 'Serve a celebrare la superiorità strategica delle trombe marziali sul riposo notturno.'
+                }
+              ],
+              correctId: 'a',
+              explanation: 'Corretto. L’antitesi oppone due sistemi di valori: da un lato ricchezza (divitias, auro) e guerra (Martia classica, vicino... hoste) che tolgono il sonno; dall’altro la paupertas (modesta autosufficienza) e la vita iners (esistenza appartata, lontana dai doveri bellici/civici) intorno al focus, simbolo di calore familiare.'
+            }
+          }
+        }
+      },
+
+      properzio: {
+        id: 'properzio',
+        name: 'Sesto Properzio',
+        badge: 'II · Furor, Servitium & Mythos',
+        subtitle: 'Cinzia · Passione assoluta, orgoglio ferito e trasfigurazione mitica',
+        stages: {
+          1: {
+            title: 'Tappa 1 · Carattere umano e servitium amoris',
+            intro: 'In Properzio il servitium amoris è un’esperienza totalizzante, drammatica e conflittuale: l’orgoglio del poeta si scontra con una passione che non lascia scampo.',
+            points: [
+              {
+                label: 'Temperamento',
+                text: 'Impulsivo, suscettibile, geloso, orgoglioso e fiero, ma al tempo stesso vulnerabile. Vive le emozioni senza mezze misure: dall’estasi alla lite furiosa, dalla gelosia notturna alla resa.'
+              },
+              {
+                label: 'Servitium amoris e autonomia artistica',
+                text: 'Subisce la sottomissione amorosa come una forza travolgente che incrina l’ideale civico della constantia, ma rivendica con fierezza la verità della propria poesia d’amore anche di fronte alle richieste celebrative del potere.'
+              }
+            ],
+            question: {
+              id: 'prop-q1',
+              tag: 'Immedesimazione · Carattere & Servitium amoris',
+              prompt: 'Quale atteggiamento è più coerente con Properzio quando avverte il sospetto di un tradimento o viene respinto da Cinzia?',
+              options: [
+                {
+                  id: 'a',
+                  text: 'Una reazione intensa e contraddittoria, divisa tra gelosia, sdegno orgoglioso, tormento interiore e resa incondizionata al fascino dell’amata.'
+                },
+                {
+                  id: 'b',
+                  text: 'Un distacco ironico e divertito che trasforma subito il sospetto in una battuta teatrale per il pubblico.'
+                },
+                {
+                  id: 'c',
+                  text: 'Una calma rinuncia campestre accompagnata dal desiderio di coltivare un orto in silenzio.'
+                },
+                {
+                  id: 'd',
+                  text: 'L’abbandono definitivo della poesia amorosa per scrivere annali storici sui trionfi militari.'
+                }
+              ],
+              correctId: 'a',
+              explanation: 'Corretto. Properzio incarna un servitium amoris appassionato e tormentato: la sua fierezza e la sua gelosia rendono il legame incandescente, oscillando tra rivolta, sofferenza e dipendenza.'
+            }
+          },
+          2: {
+            title: 'Tappa 2 · La storia d’amore con Cinzia',
+            intro: 'Cinzia (probabilmente un’etera colta e brillante, identificata dalla tradizione con Ostia) è il centro incandescente della poesia properziana.',
+            points: [
+              {
+                label: 'Fascino e volubilità',
+                text: 'Donna colta, elegante e volubile, capace di sedurre con lo sguardo e di ferire con i propri mutamenti d’umore, infedeltà reali o sospettate e gelosie.'
+              },
+              {
+                label: 'Crisi e ombra della morte',
+                text: 'Il loro rapporto è una lotta continua di attrazione e logoramento, segnata da riconciliazioni appassionate, crisi e, nelle fasi più tarde, anche dall’ombra della morte e del ricordo.'
+              }
+            ],
+            question: {
+              id: 'prop-q2',
+              tag: 'Storia d’amore · Cinzia',
+              prompt: 'Quale tratto caratterizza maggiormente la relazione tra Properzio e Cinzia?',
+              options: [
+                {
+                  id: 'a',
+                  text: 'Un rapporto pacato e idillico, privo di gelosie o tensioni, fondato su una vita rurale condivisa.'
+                },
+                {
+                  id: 'b',
+                  text: 'Una figura femminile marginale e puramente fittizia, usata solo come pretesto per giochi retorici leggeri.'
+                },
+                {
+                  id: 'c',
+                  text: 'Una relazione intensa e conflittuale, fatta di seduzione, gelosia, litigi, riconciliazioni e profonde tensioni esistenziali.'
+                },
+                {
+                  id: 'd',
+                  text: 'Un amore platonico e distaccato in cui il poeta non prova mai gelosia né sottomissione.'
+                }
+              ],
+              correctId: 'c',
+              explanation: 'Corretto. La storia con Cinzia è il cuore drammatico dell’opera di Properzio: un legame vibrante e faticoso, attraversato da passione, sospetti, riconciliazioni e crisi.'
+            }
+          },
+          3: {
+            title: 'Tappa 3 · Lessico, figure retoriche e testo d’autore',
+            intro: 'L’incipit del primo libro (I, 1, vv. 1–6) mostra fin dalla prima parola come la passione trasformi l’io poetico e abbatta l’orgoglio tradizionale.',
+            textBlock: {
+              citation: 'Properzio, Elegie, I, 1, vv. 1–6',
+              latin: 'Cynthia prima suis miserum me cepit ocellis,\ncontactum nullis ante Cupidinibus.\nTum mihi constantis deiecit lumina fastus\net caput impositis pressit Amor pedibus,\ndonec me docuit castas odisse puellas\nimprobus, et nullo vivere consilio.',
+              translation: '«Cinzia per prima catturò me infelice con i suoi begli occhi, me che prima non ero stato sfiorato da alcuna passione. Allora Amore abbassò gli sguardi del mio fermo orgoglio e premette il capo con i piedi posti sopra, finché, sfrontato, mi insegnò a odiare le fanciulle caste e a vivere senza alcun senno».',
+              analysis: 'Il nome Cynthia apre il canzoniere come principio assoluto. Il verbo cepit e i suis... ocellis (diminutivo affettivo e insieme insidioso, con valore espressivo e seduttivo) indicano una cattura decisiva. Subito interviene Amor con immagini di dominio fisico: deiecit lumina (abbassa gli sguardi orgogliosi) e pressit... pedibus (schiaccia il capo), umiliando fastus e constantia fino a condurre a una vita nullo consilio (priva di senno e misura razionale).'
+            },
+            question: {
+              id: 'prop-q3',
+              tag: 'Lessico latino e retorica · Elegie, I, 1',
+              prompt: 'Nell’esordio di Properzio (I, 1, vv. 1–6), quale significato assumono "suis... ocellis", l’azione di "Amor" ("deiecit lumina", "pressit... pedibus") e l’espressione "nullo vivere consilio"?',
+              options: [
+                {
+                  id: 'a',
+                  text: 'Descrivono la conquista seduttiva tramite lo sguardo, l’umiliazione del fiero orgoglio (fastus) sotto il dominio d’Amore e la perdita del senno/controllo razionale.'
+                },
+                {
+                  id: 'b',
+                  text: 'Indicano che il poeta mantiene intatta la propria constantia civica e domina razionalmente ogni impulso.'
+                },
+                {
+                  id: 'c',
+                  text: 'Rappresentano una lode della vita agreste contrapposta al commercio marittimo.'
+                },
+                {
+                  id: 'd',
+                  text: 'Sono un ironico commento sul fatto che Cinzia non abbia mai guardato il poeta.'
+                }
+              ],
+              correctId: 'a',
+              explanation: 'Corretto. Il diminutivo ocellis unisce tenerezza e insidia seduttiva; le metafore di dominio di Amor (deiecit lumina, pressit... pedibus) abbattono fastus e constantia; nullo... consilio sancisce lo stato di smarrimento e irrazionalità tipico del servitium amoris properziano.'
+            }
+          }
+        }
+      },
+
+      ovidio: {
+        id: 'ovidio',
+        name: 'Publio Ovidio Nasone',
+        badge: 'III · Ludus, Argutia & Ironia',
+        subtitle: 'Corinna · Lucidità, brillantezza retorica e gioco amoroso',
+        stages: {
+          1: {
+            title: 'Tappa 1 · Carattere umano e servitium amoris',
+            intro: 'Cresciuto in una Roma già pacificata da Augusto, Ovidio guarda all’elegia amorosa con intelligenza brillante, socievolezza e distacco critico.',
+            points: [
+              {
+                label: 'Temperamento',
+                text: 'Spiritoso, socievole, curioso, teatrale e lucido. Non si lascia schiacciare dal dramma come Properzio né si rifugia nella malinconia agreste di Tibullo: osserva il desiderio con ironia e autoironia.'
+              },
+              {
+                label: 'Rilettura del servitium amoris',
+                text: 'Il servitium amoris e i motivi elegiaci diventano spesso materia di gioco, messa in scena e virtuosismo psicologico: il poeta conserva lucidità e sorriso complice verso il lettore.'
+              }
+            ],
+            question: {
+              id: 'ovid-q1',
+              tag: 'Immedesimazione · Carattere & Ironia',
+              prompt: 'Quale tratto distingue più nettamente Ovidio da Tibullo e Properzio nel modo di vivere e raccontare l’amore elegiaco?',
+              options: [
+                {
+                  id: 'a',
+                  text: 'La lucidità ironica, la teatralità e la capacità di osservare con distacco e arguzia i meccanismi del desiderio, senza abbandonarsi a un pathos tragico o malinconico.'
+                },
+                {
+                  id: 'b',
+                  text: 'La paura costante della guerra e il desiderio di ritirarsi in campagna a coltivare la terra in silenzio.'
+                },
+                {
+                  id: 'c',
+                  text: 'La gelosia ossessiva e l’uso esclusivo del mito come specchio di una tragedia personale.'
+                },
+                {
+                  id: 'd',
+                  text: 'L’assoluta assenza di attenzione per la forma retorica e per il gioco delle parole.'
+                }
+              ],
+              correctId: 'a',
+              explanation: 'Corretto. Ovidio si distingue per la lucidità intellettuale, l’ironia e la vocazione teatrale: trasforma anche le situazioni tipiche dell’elegia in un gioco elegante e consapevole.'
+            }
+          },
+          2: {
+            title: 'Tappa 2 · La storia d’amore con Corinna',
+            intro: 'Negli Amores, Corinna incarna l’amata dell’elegia ovidiana: sfuggente, mobile e spesso costruita come figura esemplare di situazioni mondane e amorose.',
+            points: [
+              {
+                label: 'Una figura sfuggente e mondana',
+                text: 'Più che un unico amore totalizzante e drammatico alla maniera di Cinzia, Corinna appare spesso mobile e sfuggente, probabile sintesi letteraria di esperienze galanti e mondane.'
+              },
+              {
+                label: 'Messa in scena e gioco',
+                text: 'Con Corinna prendono vita scenate, gelosie, sotterfugi e variazioni sui topoi elegiaci in cui l’ingegno (ingenium) e l’argutia del poeta restano sempre vigili.'
+              }
+            ],
+            question: {
+              id: 'ovid-q2',
+              tag: 'Storia d’amore · Corinna',
+              prompt: 'Come si configura la figura di Corinna negli Amores di Ovidio rispetto alle donne di Tibullo e Properzio?',
+              options: [
+                {
+                  id: 'a',
+                  text: 'È una contadina fedele che filava la lana accanto al focolare prima di morire in esilio.'
+                },
+                {
+                  id: 'b',
+                  text: 'È una figura mobile e sfuggente, spesso calata in situazioni tipiche e mondane, trattata con maggiore gioco, teatralità e distacco ironico.'
+                },
+                {
+                  id: 'c',
+                  text: 'È un personaggio storico celebrato esclusivamente per le sue imprese militari.'
+                },
+                {
+                  id: 'd',
+                  text: 'È una figura che non suscita mai alcuna reazione o commento da parte del poeta.'
+                }
+              ],
+              correctId: 'b',
+              explanation: 'Corretto. Corinna è una figura sfuggente e mobile, spesso legata a un’elegia fatta di situazioni tipiche, ingegno e ironia, ben diversa sia dal sogno rurale di Tibullo sia dall’ossessione tragica di Properzio.'
+            }
+          },
+          3: {
+            title: 'Tappa 3 · Lessico, figure retoriche e testo d’autore',
+            intro: 'In Amores, II, 16, vv. 9–12, Ovidio — trovandosi nella campagna di Sulmona — rovescia con fulminea arguzia un elogio del paesaggio per l’assenza dell’amata.',
+            textBlock: {
+              citation: 'Ovidio, Amores, II, 16, vv. 9–12',
+              latin: 'Credam priusque caelum\naspiciam, stellae quam tuus orbis erit!\nAt meus ignis abest. verbo peccavimus uno!\nquae movet ardores est procul; ardor adest.',
+              translation: '«Ci crederò piuttosto e guarderò il cielo, prima che il tuo cerchio sia fatto di stelle! Ma il mio fuoco è lontano. Ho sbagliato con una sola parola! Quella che suscita gli ardori è lontana; l’ardore c’è».',
+              analysis: 'Dopo aver lodato i campi di Sulmona, il poeta si corregge all’istante (“verbo peccavimus uno!”): ha parlato di “fuoco” (ignis) assente, ma in realtà il “fuoco” d’amore (ardor) è già lì dentro di lui, anche se chi suscita gli ardori (quae movet ardores) è lontana. Il gioco retorico su ignis, ardores e ardor (con ripresa/variazione lessicale e antitesi tra procul e adest) mostra un io lucido che analizza e rilancia il proprio sentimento con arguzia.'
+            },
+            question: {
+              id: 'ovid-q3',
+              tag: 'Lessico latino e retorica · Amores, II, 16',
+              prompt: 'In Amores, II, 16, vv. 9–12, quale effetto produce l’autocorrezione "verbo peccavimus uno!" unita al gioco tra "ignis", "ardores" e "ardor"?',
+              options: [
+                {
+                  id: 'a',
+                  text: 'Mostra la prontezza retorica e l’autoironia del poeta, che smonta e rilancia con acume il paradosso per cui la donna amata è lontana (procul), ma il fuoco interiore (ardor) è presente.'
+                },
+                {
+                  id: 'b',
+                  text: 'Segna un crollo disperato e definitivo in cui il poeta rinuncia a scrivere versi per il dolore.'
+                },
+                {
+                  id: 'c',
+                  text: 'È una condanna dell’agricoltura di Sulmona in nome delle campagne militari.'
+                },
+                {
+                  id: 'd',
+                  text: 'Significa che l’ardore amoroso si spegne completamente ogni volta che l’amata è lontana.'
+                }
+              ],
+              correctId: 'a',
+              explanation: 'Corretto. Con "verbo peccavimus uno!" e il gioco concettoso tra ardores e ardor, Ovidio esibisce lucidità, arguzia e padronanza retorica, trasformando una sfumatura linguistica nel motore stesso del verso.'
+            }
+          }
+        }
+      }
+    };
+
+    const SFIDA_QUESTIONS = [
+      {
+        id: 'sfida-1',
+        tag: 'Confronto · Servitium amoris e Nequitia',
+        prompt: 'Quale affermazione descrive meglio il rapporto tra nequitia e mos maiorum nella poesia elegiaca augustea?',
+        options: [
+          {
+            id: 'a',
+            text: 'La nequitia coincide perfettamente con il mos maiorum, perché esalta la carriera politica e la conquista militare come culmine della vita.'
+          },
+          {
+            id: 'b',
+            text: 'La nequitia rappresenta il rifiuto di impegnarsi nei valori tradizionali di guerra, carriera civica e accumulo di ricchezze, ponendo l’amore e la poesia al centro della vita.'
+          },
+          {
+            id: 'c',
+            text: 'Il servitium amoris impone al poeta elegiaco di obbedire solo al senato e di disprezzare la figura femminile.'
+          },
+          {
+            id: 'd',
+            text: 'Solo Ovidio conosce il servitium amoris, mentre Tibullo e Properzio ignorano completamente il tema amoroso.'
+          }
+        ],
+        correctId: 'b',
+        explanation: 'Corretto. L’elegia erotica augustea sposta il baricentro dell’esistenza dal mos maiorum (guerra, politica, ricchezza) verso l’amore e la poesia, definendo come nequitia questa scelta anticonformista.'
+      },
+      {
+        id: 'sfida-2',
+        tag: 'Confronto · Temperamenti e Stile',
+        prompt: 'Abbina correttamente la coppia "tratto umano / stile" all’autore corrispondente:',
+        options: [
+          {
+            id: 'a',
+            text: 'Tibullo: ironia mondana e gioco retorico · Properzio: pace rurale e paupertas · Ovidio: gelosia tragica e mito.'
+          },
+          {
+            id: 'b',
+            text: 'Tibullo: malinconia campestre e intimità domestica · Properzio: passione assoluta, orgoglio e mito · Ovidio: lucidità, ironia e arguzia.'
+          },
+          {
+            id: 'c',
+            text: 'Tibullo: passione tragica per Cinzia · Properzio: gioco mondano con Corinna · Ovidio: sogno rurale con Delia e Nemesi.'
+          },
+          {
+            id: 'd',
+            text: 'Tutti e tre i poeti hanno lo stesso carattere malinconico e lo stesso stile dimesso senza alcuna distinzione.'
+          }
+        ],
+        correctId: 'b',
+        explanation: 'Corretto. Tibullo privilegia pace, campagna e intimità; Properzio vive l’amore con intensità drammatica, orgoglio e mito; Ovidio guarda al desiderio con arguzia, teatralità e ironia.'
+      },
+      {
+        id: 'sfida-3',
+        tag: 'Confronto · Lessico e Figure Retoriche',
+        prompt: 'Quale accostamento tra passo latino e procedimento stilistico-concettuale è esatto?',
+        options: [
+          {
+            id: 'a',
+            text: 'Tibullo (I, 1): gioco tra ardores e ardor dopo "verbo peccavimus uno!" per l’assenza dell’amata a Sulmona.'
+          },
+          {
+            id: 'b',
+            text: 'Properzio (I, 1): contrapposizione tra paupertas, vita iners e focus domestico contro le ricchezze e la guerra.'
+          },
+          {
+            id: 'c',
+            text: 'Ovidio (I, 1): cattura da parte di Cinzia con suis... ocellis e dominio fisico di Amor sul fastus.'
+          },
+          {
+            id: 'd',
+            text: 'Properzio (I, 1): ingresso di Cynthia in apertura, ocellis, dominio di Amor su fastus/constantia e vita nullo consilio.'
+          }
+        ],
+        correctId: 'd',
+        explanation: 'Corretto. Il primo libro di Properzio si apre con Cynthia, i suoi ocellis, la sottomissione del fastus ad opera di Amor e la perdita del consilium; il passo con "verbo peccavimus uno!" è invece di Ovidio (Amores, II, 16), e l’antitesi tra ricchezze/guerra e paupertas/focus è di Tibullo (Elegie, I, 1).'
+      }
+    ];
+
+    /**
+     * Stato dell'applicazione:
+     * - currentView: 'intro' | 'author' | 'sfida' | 'bilancio'
+     * - currentAuthor: 'tibullo' | 'properzio' | 'ovidio'
+     * - currentStage: 1 | 2 | 3
+     * - guidedSequence: booleano per il percorso sequenziale Tibullo -> Properzio -> Ovidio
+     * - answers: mappa { [questionId]: { selectedId: string, isCorrect: boolean } }
+     */
+    const state = {
+      currentView: 'intro',
+      currentAuthor: 'tibullo',
+      currentStage: 1,
+      guidedSequence: false,
+      answers: {}
+    };
+
+    const SEQUENCE_ORDER = ['tibullo', 'properzio', 'ovidio'];
+
+    function getAllQuestions() {
+      const list = [];
+      SEQUENCE_ORDER.forEach((authorKey) => {
+        const author = AUTHORS_DATA[authorKey];
+        [1, 2, 3].forEach((st) => {
+          list.push({
+            ...author.stages[st].question,
+            contextLabel: `${author.name} · Tappa ${st}`
+          });
+        });
+      });
+      SFIDA_QUESTIONS.forEach((q) => {
+        list.push({
+          ...q,
+          contextLabel: 'Sfida Comparativa Finale'
+        });
+      });
+      return list;
+    }
+
+    function updateHeaderStats() {
+      const allQ = getAllQuestions();
+      const total = allQ.length;
+      const answeredCount = Object.keys(state.answers).length;
+      const correctCount = Object.values(state.answers).filter((a) => a.isCorrect).length;
+
+      document.getElementById('header-score').textContent = `${correctCount} / ${total}`;
+      document.getElementById('header-answered').textContent = `${answeredCount}/${total} risposte`;
+
+      // Aggiorna progresso tappe sulle card introduttive
+      SEQUENCE_ORDER.forEach((authorKey) => {
+        let completedStages = 0;
+        [1, 2, 3].forEach((st) => {
+          const qId = AUTHORS_DATA[authorKey].stages[st].question.id;
+          if (state.answers[qId]) completedStages++;
+        });
+        const el = document.getElementById(`intro-prog-${authorKey}`);
+        if (el) el.textContent = `${completedStages}/3 tappe`;
+      });
+
+      // Aggiorna nav attiva
+      document.querySelectorAll('.nav-pill').forEach((btn) => {
+        const target = btn.getAttribute('data-nav');
+        const isActive =
+          (state.currentView === 'author' && target === state.currentAuthor) ||
+          state.currentView === target;
+        btn.classList.toggle('ring-2', isActive);
+        btn.classList.toggle('ring-[#7c2635]', isActive);
+      });
+    }
+
+    function navigateTo(viewName) {
+      state.currentView = viewName;
+      document.querySelectorAll('.app-view').forEach((sec) => {
+        sec.classList.add('hidden');
+      });
+      const activeSection = document.getElementById(`view-${viewName}`);
+      if (activeSection) {
+        activeSection.classList.remove('hidden');
+      }
+
+      if (viewName === 'author') {
+        renderAuthorView();
+      } else if (viewName === 'sfida') {
+        renderSfidaView();
+      } else if (viewName === 'bilancio') {
+        renderBilancioView();
+      }
+
+      updateHeaderStats();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function startGuidedSequence() {
+      state.guidedSequence = true;
+      openAuthor('tibullo', 1);
+    }
+
+    function openAuthor(authorKey, stageNum = 1) {
+      if (!AUTHORS_DATA[authorKey]) return;
+      state.currentAuthor = authorKey;
+      state.currentStage = stageNum;
+      navigateTo('author');
+    }
+
+    function selectStage(stageNum) {
+      state.currentStage = stageNum;
+      renderAuthorView();
+      updateHeaderStats();
+    }
+
+    function stepStage(delta) {
+      const nextStage = state.currentStage + delta;
+      if (nextStage >= 1 && nextStage <= 3) {
+        selectStage(nextStage);
+        window.scrollTo({ top: 140, behavior: 'smooth' });
+      }
+    }
+
+    function goNextInSequence() {
+      const idx = SEQUENCE_ORDER.indexOf(state.currentAuthor);
+      if (idx >= 0 && idx < SEQUENCE_ORDER.length - 1) {
+        openAuthor(SEQUENCE_ORDER[idx + 1], 1);
+      } else {
+        navigateTo('sfida');
+      }
+    }
+
+    function renderAuthorView() {
+      const author = AUTHORS_DATA[state.currentAuthor];
+      const stage = author.stages[state.currentStage];
+
+      document.getElementById('author-badge').textContent = author.badge;
+      document.getElementById('author-title').textContent = author.name;
+      document.getElementById('author-subtitle').textContent = author.subtitle;
+
+      // Stato tab tappe
+      document.querySelectorAll('.stage-tab').forEach((tab) => {
+        const stNum = Number(tab.getAttribute('data-stage'));
+        const qId = author.stages[stNum].question.id;
+        const isCurrent = stNum === state.currentStage;
+        const isAnswered = Boolean(state.answers[qId]);
+
+        tab.className = 'stage-tab p-3.5 rounded-xl border text-left transition ';
+        if (isCurrent) {
+          tab.className += 'bg-[#2b455e] text-white border-[#2b455e] shadow-sm';
+        } else if (isAnswered) {
+          tab.className += 'bg-[#e8f1e8] text-[#1f242b] border-[#3d5a3e]/40 hover:border-[#3d5a3e]';
+        } else {
+          tab.className += 'bg-[#f8f5ef] text-[#1f242b] border-[#dfd6c7] hover:border-[#2b455e]';
+        }
+      });
+
+      // Costruzione contenuto tappa
+      const container = document.getElementById('stage-content');
+      let html = `
+        <div class="card-editorial p-6 sm:p-8 space-y-5">
+          <div>
+            <span class="pill-badge px-3 py-1 bg-[#e7eef4] text-[#2b455e]">${stage.title}</span>
+            <p class="text-base text-[#4a525d] mt-3">${stage.intro}</p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            ${stage.points.map((pt) => `
+              <div class="p-4 rounded-xl bg-[#f8f5ef] border border-[#dfd6c7]">
+                <h3 class="font-semibold text-sm uppercase tracking-wide text-[#7c2635] mb-1.5">${pt.label}</h3>
+                <p class="text-sm text-[#1f242b]">${pt.text}</p>
+              </div>
+            `).join('')}
+          </div>
+      `;
+
+      // Se presente, blocco testo d'autore (Tappa 3)
+      if (stage.textBlock) {
+        const formattedLatin = stage.textBlock.latin
+          .split('\n')
+          .map((line) => `<span class="block">${line}</span>`)
+          .join('');
+
+        html += `
+          <div class="parchment-box p-5 sm:p-6 space-y-4 mt-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-[#7c2635]">
+                Testo d’autore · ${stage.textBlock.citation}
+              </span>
+              <span class="pill-badge px-2.5 py-0.5 bg-white/80 text-[#4a525d] border border-[#dfd6c7]">
+                Analisi guidata
+              </span>
+            </div>
+            <div class="latin-verse pl-2 sm:pl-4 border-l-2 border-[#7c2635]/40">
+              ${formattedLatin}
+            </div>
+            <div class="bg-white/75 rounded-xl p-4 border border-[#dfd6c7]">
+              <p class="text-xs font-bold uppercase tracking-wider text-[#2b455e] mb-1">Traduzione</p>
+              <p class="text-sm text-[#1f242b]">${stage.textBlock.translation}</p>
+            </div>
+            <div class="bg-white/75 rounded-xl p-4 border border-[#dfd6c7]">
+              <p class="text-xs font-bold uppercase tracking-wider text-[#3d5a3e] mb-1">Lessico, figure retoriche e commento</p>
+              <p class="text-sm text-[#4a525d]">${stage.textBlock.analysis}</p>
+            </div>
+          </div>
+        `;
+      }
+
+      html += `</div>`;
+
+      // Box quesito a risposta chiusa
+      html += renderQuestionCard(stage.question, `renderAuthorView()`);
+
+      container.innerHTML = html;
+
+      // Pulsanti navigazione tappe / autore successivo
+      const btnPrev = document.getElementById('btn-prev-stage');
+      const btnNextStage = document.getElementById('btn-next-stage');
+      const btnNextAuthor = document.getElementById('btn-next-author');
+
+      btnPrev.disabled = state.currentStage === 1;
+      btnPrev.classList.toggle('opacity-40', state.currentStage === 1);
+      btnPrev.classList.toggle('pointer-events-none', state.currentStage === 1);
+
+      if (state.currentStage < 3) {
+        btnNextStage.classList.remove('hidden');
+        btnNextAuthor.classList.add('hidden');
+      } else {
+        btnNextStage.classList.add('hidden');
+        btnNextAuthor.classList.remove('hidden');
+        const idx = SEQUENCE_ORDER.indexOf(state.currentAuthor);
+        btnNextAuthor.textContent = idx < SEQUENCE_ORDER.length - 1
+          ? `Passa a ${AUTHORS_DATA[SEQUENCE_ORDER[idx + 1]].name.split(' ').pop()} →`
+          : 'Vai alla Sfida Comparativa Finale →';
+      }
+    }
+
+    function renderQuestionCard(question, onUpdateCallbackExpr) {
+      const saved = state.answers[question.id] || null;
+      const isAnswered = Boolean(saved);
+
+      return `
+        <div class="card-editorial p-6 sm:p-8 space-y-5" id="q-card-${question.id}">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="pill-badge px-3 py-1 bg-[#f6e8eb] text-[#7c2635]">Quesito a risposta chiusa</span>
+            <span class="text-xs font-semibold text-[#2b455e]">${question.tag}</span>
+          </div>
+
+          <h3 class="font-editorial text-2xl sm:text-3xl font-bold text-[#1f242b] leading-snug">
+            ${question.prompt}
+          </h3>
+
+          <div class="space-y-3" role="radiogroup" aria-label="${question.prompt}">
+            ${question.options.map((opt, idx) => {
+              const letter = String.fromCharCode(65 + idx);
+              let extraClass = 'border-[#dfd6c7] bg-[#fffdf9] text-[#1f242b]';
+
+              if (isAnswered) {
+                if (opt.id === question.correctId) {
+                  extraClass = 'option-correct font-medium';
+                } else if (opt.id === saved.selectedId && !saved.isCorrect) {
+                  extraClass = 'option-wrong';
+                } else {
+                  extraClass = 'option-dimmed border-[#dfd6c7] bg-[#f8f5ef] text-[#4a525d]';
+                }
+              }
+
+              return `
+                <button
+                  type="button"
+                  ${isAnswered ? 'disabled' : ''}
+                  onclick="submitAnswer('${question.id}', '${opt.id}', ${onUpdateCallbackExpr})"
+                  class="option-btn w-full text-left p-4 rounded-xl border flex items-start gap-3.5 ${extraClass}"
+                >
+                  <span class="w-7 h-7 rounded-lg border border-current/25 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">
+                    ${letter}
+                  </span>
+                  <span class="text-sm sm:text-base leading-relaxed">${opt.text}</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+
+          ${isAnswered ? `
+            <div class="p-4 sm:p-5 rounded-xl border ${saved.isCorrect ? 'bg-[#eaf6ee] border-[#2f6f44]/40 text-[#173d24]' : 'bg-[#fdecec] border-[#9e2a2b]/40 text-[#5c1415]'} space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-bold uppercase tracking-wider">
+                  ${saved.isCorrect ? '✓ Risposta corretta · Feedback ragionato' : '✕ Scelta non centrata · Feedback ragionato'}
+                </span>
+                <button
+                  type="button"
+                  onclick="retrySingleQuestion('${question.id}', ${onUpdateCallbackExpr})"
+                  class="text-xs font-semibold underline hover:opacity-80"
+                >
+                  Riprova quesito
+                </button>
+              </div>
+              <p class="text-sm leading-relaxed">${question.explanation}</p>
+            </div>
+          ` : `
+            <p class="text-xs text-[#4a525d]">
+              Seleziona una delle quattro opzioni per ricevere subito il commento didattico.
+            </p>
+          `}
+        </div>
+      `;
+    }
+
+    function findQuestionById(qId) {
+      return getAllQuestions().find((q) => q.id === qId) || null;
+    }
+
+    function submitAnswer(questionId, selectedId, callbackFn) {
+      const q = findQuestionById(questionId);
+      if (!q) return;
+
+      state.answers[questionId] = {
+        selectedId,
+        isCorrect: selectedId === q.correctId
+      };
+
+      updateHeaderStats();
+      if (typeof callbackFn === 'function') {
+        callbackFn();
+      }
+    }
+
+    function retrySingleQuestion(questionId, callbackFn) {
+      delete state.answers[questionId];
+      updateHeaderStats();
+      if (typeof callbackFn === 'function') {
+        callbackFn();
+      }
+    }
+
+    function renderSfidaView() {
+      const container = document.getElementById('sfida-questions-container');
+      container.innerHTML = SFIDA_QUESTIONS.map((q) => renderQuestionCard(q, 'renderSfidaView()')).join('');
+    }
+
+    function renderBilancioView() {
+      const allQ = getAllQuestions();
+      const total = allQ.length;
+      const answeredCount = Object.keys(state.answers).length;
+      const correctCount = Object.values(state.answers).filter((a) => a.isCorrect).length;
+      const wrongList = allQ.filter((q) => state.answers[q.id] && !state.answers[q.id].isCorrect);
+
+      document.getElementById('bilancio-score-title').textContent =
+        `Punteggio attuale: ${correctCount} / ${total} (${answeredCount}/${total} quesiti affrontati)`;
+
+      let desc = 'Continua ad esplorare le tappe di Tibullo, Properzio e Ovidio per completare il quadro.';
+      if (answeredCount === total) {
+        const ratio = correctCount / total;
+        if (ratio >= 0.85) {
+          desc = 'Ottima padronanza: sai distinguere con precisione caratteri umani, servitium amoris, nequitia, lessico latino e figure retoriche dei tre poeti elegiaci.';
+        } else if (ratio >= 0.55) {
+          desc = 'Buona base: hai colto le linee principali del percorso; rivedi i quesiti segnalati per consolidare lessico e figure retoriche.';
+        } else {
+          desc = 'Primo giro completato: rileggi le schede d’autore e usa la funzione di ripasso sui quesiti errati per fissare i concetti chiave.';
+        }
+      }
+      document.getElementById('bilancio-score-desc').textContent = desc;
+
+      const wrongCountEl = document.getElementById('wrong-count-label');
+      const btnReviewWrong = document.getElementById('btn-review-wrong');
+      wrongCountEl.textContent = String(wrongList.length);
+      btnReviewWrong.disabled = wrongList.length === 0;
+
+      // Se il pannello ripasso è aperto, aggiorna la lista
+      const panel = document.getElementById('wrong-review-panel');
+      if (!panel.classList.contains('hidden')) {
+        populateWrongReviewPanel();
+      }
+    }
+
+    function populateWrongReviewPanel() {
+      const allQ = getAllQuestions();
+      const wrongList = allQ.filter((q) => state.answers[q.id] && !state.answers[q.id].isCorrect);
+      const listEl = document.getElementById('wrong-review-list');
+
+      if (wrongList.length === 0) {
+        listEl.innerHTML = `
+          <div class="p-4 rounded-xl bg-[#eaf6ee] border border-[#2f6f44]/40 text-sm text-[#173d24]">
+            Ottimo! Non risultano risposte errate da ripassare in questo momento.
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = wrongList.map((q) => `
+        <div class="p-4 rounded-xl bg-[#f8f5ef] border border-[#dfd6c7] space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-[#7c2635]">${q.contextLabel} · ${q.tag}</span>
+            <button type="button" onclick="retryFromReview('${q.id}')" class="text-xs font-semibold text-[#2b455e] underline">
+              Rifai questa domanda
+            </button>
+          </div>
+          <p class="font-semibold text-sm text-[#1f242b]">${q.prompt}</p>
+          <p class="text-xs text-[#173d24] bg-[#eaf6ee] p-3 rounded-lg border border-[#2f6f44]/25">
+            <strong>Spiegazione:</strong> ${q.explanation}
+          </p>
+        </div>
+      `).join('');
+    }
+
+    function reviewWrongQuestions() {
+      const panel = document.getElementById('wrong-review-panel');
+      panel.classList.remove('hidden');
+      populateWrongReviewPanel();
+      panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function closeWrongReview() {
+      document.getElementById('wrong-review-panel').classList.add('hidden');
+    }
+
+    function retryFromReview(questionId) {
+      delete state.answers[questionId];
+      updateHeaderStats();
+      renderBilancioView();
+      populateWrongReviewPanel();
+    }
+
+    function resetAllProgress() {
+      state.answers = {};
+      state.guidedSequence = false;
+      closeWrongReview();
+      updateHeaderStats();
+      renderBilancioView();
+    }
+
+    // Inizializzazione all'avvio
+    window.addEventListener('DOMContentLoaded', () => {
+      updateHeaderStats();
+      navigateTo('intro');
+    });
+  </script>
+</body>
+</html>
